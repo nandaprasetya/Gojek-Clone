@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import '../pages/auth/login.dart';
 
 void main() {
   runApp(const MyApp());
@@ -62,7 +63,9 @@ class LandingPage extends StatelessWidget{
           ],
         ),
       ),
-      body: Column(
+      body: Padding(
+        padding: EdgeInsets.all(16), 
+        child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           Container(
@@ -101,7 +104,7 @@ class LandingPage extends StatelessWidget{
                       ),),
                       TextSpan(text: " & "),
                       TextSpan(text: "Pemberitahuan Privasi Gojek",
-                        style: TextStyle(
+                      style: TextStyle(
                         color: Colors.green,
                         fontSize: 13,
                       ),)
@@ -119,7 +122,14 @@ class LandingPage extends StatelessWidget{
                             backgroundColor: Colors.green,
                             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16)
                           ),
-                          onPressed: () {}, 
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => LoginPage(),
+                              ),
+                            );
+                          }, 
                           child: Text("Masuk", style: TextStyle(color: Colors.white),)
                         ),
                       ),
@@ -132,7 +142,14 @@ class LandingPage extends StatelessWidget{
                             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                             side: BorderSide(color: Colors.green),
                           ),
-                          onPressed: () {}, 
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => LoginPage(),
+                              ),
+                            );
+                          }, 
                           child: Text("Belum ada akun? Daftar dulu", style: TextStyle(fontWeight: FontWeight.w700, color: Colors.green),)
                         ),
                       )
@@ -144,6 +161,7 @@ class LandingPage extends StatelessWidget{
           )
         ],
       ),
+      )
     );
   }
 
